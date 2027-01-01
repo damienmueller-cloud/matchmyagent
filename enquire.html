@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Find me an agent | MatchMyAgent</title>
-  <meta name="description" content="Request a free agent match: tell us your suburb, when you might sell and a few optional property facts. We compare and vet local agents, then match you with the best agent in your area.">
+  <meta name="description" content="Request a free agent match: tell us your suburb, when you might sell and a few optional property facts. We match you with a suitable local agent.">
   <link rel="canonical" href="https://matchmyagent.com.au/enquire.html">
   <meta property="og:title" content="Find me an agent | MatchMyAgent">
   <meta property="og:image" content="https://matchmyagent.com.au/brand/og-cover.jpg">
@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://matchmyagent.com.au/brand/og-cover.jpg">
-  <meta property="og:description" content="Request a free agent match: tell us your suburb, when you might sell and a few optional property facts. We compare and vet local agents, then match you with the best agent in your area.">
+  <meta property="og:description" content="Request a free agent match: tell us your suburb, when you might sell and a few optional property facts. We match you with a suitable local agent.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://matchmyagent.com.au/enquire.html">
   <meta property="og:locale" content="en_AU">
@@ -28,8 +28,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="css/styles.css?v=20260923rodney1">
+  <link rel="stylesheet" href="css/styles.css?v=20270101leads">
   
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": "https://matchmyagent.com.au/enquire.html#webpage",
+  "name": "Find me an agent",
+  "url": "https://matchmyagent.com.au/enquire.html",
+  "description": "Request a free agent match: tell us your suburb, when you might sell and a few optional property facts. We match you with a suitable local agent.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Match My Agent",
+    "url": "https://matchmyagent.com.au/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://matchmyagent.com.au/#organization",
+    "name": "Match My Agent",
+    "url": "https://matchmyagent.com.au/",
+    "email": "hello@matchmyagent.com.au",
+    "telephone": "+61468067293"
+  },
+  "inLanguage": "en-AU"
+}
+</script>
 </head>
 <body>
 <div class="call-bar" role="complementary" aria-label="MatchMyAgent">
@@ -41,12 +65,13 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="index.html"><img class="logo-img" src="brand/logos/logo.png" alt="MatchMyAgent" width="200" height="55" decoding="async" /></a>
+    <a class="header-phone" href="tel:+61468067293" aria-label="Call Match My Agent on 0468 067 293">0468 067 293</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav">
       <a href="index.html">Home</a>
       <a href="how-it-works/">How it works</a>
       <a href="guides/">Guides</a>
-      <a href="index.html#councils">Areas</a>
+      <a href="index.html#australia">Areas</a>
       <a href="about.html">About</a>
       <a class="nav-agents" href="agents.html">For agents</a>
       <a class="btn-nav" href="enquire.html">Find me an agent</a>
@@ -58,14 +83,24 @@
 <section class="page-hero"><div class="container">
   <p class="breadcrumb"><a href="index.html">Home</a> / Find me an agent</p>
   <h1>Find me an agent</h1>
-  <p>Free for sellers. Tell us your suburb — we work anywhere in Australia.</p>
+  <p>Free for sellers. Tell us your suburb — we accept enquiries from across Australia.</p>
 </div></section>
 <section class="section"><div class="container" style="max-width:40rem">
   <div class="form-card">
     <h2>Your details</h2>
     <p class="form-note">Required fields marked *. Free for sellers — no payment on this site.</p>
     <p class="prefill-banner" id="prefill-banner" hidden>We prefilled your quick-match answers — edit anything before sending.</p>
+    <p class="cta-phone">Prefer to talk? Call Match My Agent on <a href="tel:+61468067293">0468 067 293</a>.</p>
     <form class="lead-form" action="https://formsubmit.co/damienmueller@gmail.com" method="POST">
+      <input type="hidden" name="utm_source" value="">
+      <input type="hidden" name="utm_medium" value="">
+      <input type="hidden" name="utm_campaign" value="">
+      <input type="hidden" name="utm_content" value="">
+      <input type="hidden" name="utm_term" value="">
+      <input type="hidden" name="utm_id" value="">
+      <input type="hidden" name="source" value="">
+      <input type="hidden" name="landing_page" value="">
+      <input type="hidden" name="referrer" value="">
       <input type="hidden" name="_next" value="https://matchmyagent.com.au/thank-you.html">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
@@ -113,7 +148,7 @@
         </select>
       </div>
       <details class="lead-extra" open>
-        <summary>Property details <span class="label-optional">(optional — makes a hotter lead for your agent)</span></summary>
+        <summary>Property details <span class="label-optional">(optional — helps us understand your property)</span></summary>
         <div class="lead-extra-body">
           <div class="form-row">
             <label for="property_address">Property address <span class="label-optional">(owner’s address)</span></label>
@@ -180,8 +215,9 @@
   <div class="container footer-grid">
     <div>
       <h3>MatchMyAgent</h3>
-      <p>Selling your house? We compare and vet local agents, then match you with the best agent in your area — free for sellers, anywhere in Australia.</p>
+      <p>Selling your house? We match you with a suitable local agent — free for sellers across Australia.</p>
       <p style="margin-top:.75rem"><a href="enquire.html">Find me an agent</a></p>
+      <p style="margin-top:.75rem">Call <a href="tel:+61468067293">0468 067 293</a></p>
     </div>
     <div>
       <h3>Explore</h3>
@@ -206,12 +242,13 @@
       </ul>
     </div>
   </div>
-  <div class="container footer-bottom">
+  <nav class="container footer-australia" aria-label="Seller guides across Australia"><h3>Selling across Australia</h3><p><a href="guides/how-to-find-a-good-real-estate-agent-australia.html">How to find a good real estate agent</a> · <span><a href="guides/selling-a-house-nsw.html">New South Wales</a> / <a href="guides/selling-a-house-sydney.html">Sydney</a></span> · <span><a href="guides/selling-a-house-vic.html">Victoria</a> / <a href="guides/selling-a-house-melbourne.html">Melbourne</a></span> · <span><a href="guides/selling-a-house-qld.html">Queensland</a> / <a href="guides/selling-a-house-brisbane.html">Brisbane</a></span> · <span><a href="guides/selling-a-house-wa.html">Western Australia</a> / <a href="guides/selling-a-house-perth.html">Perth</a></span> · <span><a href="guides/selling-a-house-sa.html">South Australia</a> / <a href="guides/selling-a-house-adelaide.html">Adelaide</a></span> · <span><a href="guides/selling-a-house-tas.html">Tasmania</a> / <a href="guides/selling-a-house-hobart.html">Hobart</a></span> · <span><a href="guides/selling-a-house-act.html">Australian Capital Territory</a> / <a href="guides/selling-a-house-canberra.html">Canberra</a></span> · <span><a href="guides/selling-a-house-nt.html">Northern Territory</a> / <a href="guides/selling-a-house-darwin.html">Darwin</a></span></p></nav>
+<div class="container footer-bottom">
     <span>© 2026 MatchMyAgent. Serving Australia.</span>
     <span>Not a property listing site · no payments on this site</span>
   </div>
 </footer>
-<script src="js/main.js?v=20260923rodney1" defer></script>
+<script src="js/main.js?v=20270101leads" defer></script>
 <!-- MatchMyAgent ElevenLabs voice+text chat — agent_3201m3750m01ess9kv2r5kba1ggk -->
 <elevenlabs-convai agent-id="agent_3201m3750m01ess9kv2r5kba1ggk" override-first-message="Hi, I'm Elle, the AI assistant for Match My Agent. Are you selling a home, or are you an agent?" variant="compact" dismissible="true" avatar-image-url="brand/logos/avatar-mark.png" avatar-orb-color-1="#182868" avatar-orb-color-2="#f85850"></elevenlabs-convai>
 <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>

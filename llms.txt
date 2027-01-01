@@ -1,12 +1,14 @@
 # Match My Agent
 
-> Selling your house? We compare and vet local agents, then match you with the best agent in your area. Free for sellers. Works anywhere in Australia. Tell us your suburb to get started.
+> Selling your house? We match you with a suitable local agent. Free for sellers. Enquiries welcome from across Australia. Tell us your suburb to get started.
 
 MatchMyAgent (also written "Match My Agent") is an agent-matching service for people selling a property in Australia. Example area pages cover Newcastle, Lake Macquarie, Maitland, Cessnock and Port Stephens in the Hunter region of NSW, but any Australian suburb can be used.
 
 Key facts:
 - Free for sellers. No payments on this site.
-- Three steps: tell us your suburb; we compare and vet local agents and match you with the best agent in your area; you decide.
+- We accept enquiries from sellers across Australia. We'll review your details and let you know if we can't arrange a suitable local agent for your area.
+- Phone: 0468 067 293. Email: hello@matchmyagent.com.au.
+- Three steps: tell us your suburb; we match you with a suitable local agent; you decide.
 - Your enquiry may be shared with your matched agent to introduce you. We do not sell personal information.
 - Not a property listing site. No fake agent rankings.
 - Agents can join a membership (software and workflow tools); a Verified Profile is free for eligible agents. Paying does not guarantee a lead.
@@ -18,6 +20,25 @@ Key facts:
 - [Find me an agent](https://matchmyagent.com.au/enquire.html): request a free match
 - [About](https://matchmyagent.com.au/about.html)
 - [Privacy](https://matchmyagent.com.au/privacy.html)
+
+## Australia-wide seller guides
+- [How to find a good real estate agent to sell your house in Australia](https://matchmyagent.com.au/guides/how-to-find-a-good-real-estate-agent-australia.html)
+- [Selling a house in New South Wales](https://matchmyagent.com.au/guides/selling-a-house-nsw.html)
+- [Selling a house in Sydney](https://matchmyagent.com.au/guides/selling-a-house-sydney.html)
+- [Selling a house in Victoria](https://matchmyagent.com.au/guides/selling-a-house-vic.html)
+- [Selling a house in Melbourne](https://matchmyagent.com.au/guides/selling-a-house-melbourne.html)
+- [Selling a house in Queensland](https://matchmyagent.com.au/guides/selling-a-house-qld.html)
+- [Selling a house in Brisbane](https://matchmyagent.com.au/guides/selling-a-house-brisbane.html)
+- [Selling a house in Western Australia](https://matchmyagent.com.au/guides/selling-a-house-wa.html)
+- [Selling a house in Perth](https://matchmyagent.com.au/guides/selling-a-house-perth.html)
+- [Selling a house in South Australia](https://matchmyagent.com.au/guides/selling-a-house-sa.html)
+- [Selling a house in Adelaide](https://matchmyagent.com.au/guides/selling-a-house-adelaide.html)
+- [Selling a house in Tasmania](https://matchmyagent.com.au/guides/selling-a-house-tas.html)
+- [Selling a house in Hobart](https://matchmyagent.com.au/guides/selling-a-house-hobart.html)
+- [Selling a house in the Australian Capital Territory](https://matchmyagent.com.au/guides/selling-a-house-act.html)
+- [Selling a house in Canberra](https://matchmyagent.com.au/guides/selling-a-house-canberra.html)
+- [Selling a house in the Northern Territory](https://matchmyagent.com.au/guides/selling-a-house-nt.html)
+- [Selling a house in Darwin](https://matchmyagent.com.au/guides/selling-a-house-darwin.html)
 
 ## Guides
 - [All seller guides](https://matchmyagent.com.au/guides/)
