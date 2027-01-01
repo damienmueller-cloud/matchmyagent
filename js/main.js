@@ -19,6 +19,138 @@
     }
   }
 
+  /* Session referral attribution */
+  var TRACK_KEY = "mma_attribution";
+  function isUtm(k) { return /^utm_[a-z0-9_]+$/i.test(k); }
+  function clean(v) { return String(v || "").slice(0, 300); }
+  function readUrlUtms(search) {
+    var out = {};
+    new URLSearchParams(search).forEach(function (v, k) {
+      var key = k.toLowerCase();
+      if (isUtm(key) && v && key !== "__proto__") out[key] = clean(v);
+    });
+    return out;
+  }
+  function cleanReferrer(ref) {
+    if (!ref) return "";
+    try {
+      var u = new URL(ref);
+      if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+      return u.origin + u.pathname;
+    } catch (e) { return ""; }
+  }
+  function refHost(ref) {
+    try { return new URL(ref).hostname.toLowerCase(); } catch (e) { return ""; }
+  }
+  function sameUtms(a, b) {
+    var ak = Object.keys(a || {}).sort(), bk = Object.keys(b || {}).sort();
+    return JSON.stringify(ak.map(function(k){return [k,a[k]];})) === JSON.stringify(bk.map(function(k){return [k,b[k]];}));
+  }
+  var tracking = null;
+  try { tracking = JSON.parse(sessionStorage.getItem(TRACK_KEY) || "null"); } catch (e) {}
+  if (!tracking || typeof tracking !== "object" || Array.isArray(tracking)) tracking = null;
+  var currentUtms = readUrlUtms(window.location.search);
+  var initialRef = cleanReferrer(document.referrer);
+  var initialHost = refHost(initialRef);
+  var isGithub = window.location.hostname === "damienmueller-cloud.github.io";
+  var pageRefInternal = false;
+  try {
+    var ru = document.referrer ? new URL(document.referrer) : null;
+    pageRefInternal = !!ru && (ru.origin === window.location.origin ||
+      ru.hostname === "matchmyagent.com.au" || ru.hostname === "www.matchmyagent.com.au" ||
+      (isGithub && ru.hostname === window.location.hostname));
+  } catch (e) {}
+  var externalRef = pageRefInternal ? "" : initialRef;
+  var chatgptRef = !!externalRef && (initialHost === "chatgpt.com" || initialHost.endsWith(".chatgpt.com") || initialHost === "chat.openai.com");
+
+  if (!tracking) {
+    tracking = {
+      utm: currentUtms,
+      landing_page: window.location.origin + window.location.pathname,
+      referrer: externalRef,
+      referral_source: chatgptRef ? "chatgpt.com" : ""
+    };
+  } else {
+    if (!tracking.utm || typeof tracking.utm !== "object") tracking.utm = {};
+    if (Object.keys(currentUtms).length) {
+      if (!sameUtms(currentUtms, tracking.utm)) {
+        tracking.utm = currentUtms;
+        tracking.referral_source = chatgptRef ? "chatgpt.com" : "";
+        if (externalRef) tracking.referrer = externalRef;
+      }
+    } else if (chatgptRef && !tracking.utm.utm_source) {
+      tracking.referral_source = "chatgpt.com";
+      tracking.referrer = externalRef;
+    }
+  }
+  try { sessionStorage.setItem(TRACK_KEY, JSON.stringify(tracking)); } catch (e) {}
+
+  function decorateLink(a) {
+    if (!a || !a.getAttribute) return;
+    var keys = Object.keys(tracking.utm || {});
+    if (!keys.length) return;
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || a.hasAttribute("download")) return;
+    if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(raw)) {
+      // Protocol-relative and absolute URLs are checked below.
+    } else if (/^[a-z][a-z0-9+.-]*:/i.test(raw)) return;
+    var u;
+    try { u = new URL(raw, window.location.href); } catch (e) { return; }
+    if (u.protocol !== "http:" && u.protocol !== "https:") return;
+    if (u.origin !== window.location.origin && u.hostname !== "matchmyagent.com.au" && u.hostname !== "www.matchmyagent.com.au") return;
+    if (/\.(?:png|jpe?g|gif|svg|webp|pdf|zip|ico|css|js|xml|txt)$/i.test(u.pathname)) return;
+    var changed = false;
+    keys.forEach(function (k) {
+      if (!u.searchParams.has(k)) {
+        u.searchParams.set(k, tracking.utm[k]);
+        changed = true;
+      }
+    });
+    if (!changed) return;
+    if (/^https?:/i.test(raw) || raw.indexOf("//") === 0) {
+      a.setAttribute("href", u.href);
+    } else {
+      var hashAt = raw.indexOf("#");
+      var beforeHash = hashAt >= 0 ? raw.slice(0, hashAt) : raw;
+      var hash = hashAt >= 0 ? raw.slice(hashAt) : "";
+      var qAt = beforeHash.indexOf("?");
+      var path = qAt >= 0 ? beforeHash.slice(0, qAt) : beforeHash;
+      a.setAttribute("href", path + u.search + hash);
+    }
+  }
+
+  function decorateAll() {
+    document.querySelectorAll("a[href]").forEach(decorateLink);
+  }
+  function attributionFields(form) {
+    var utm = tracking.utm || {};
+    var map = {
+      utm_source: "",
+      utm_medium: "",
+      utm_campaign: "",
+      utm_content: "",
+      utm_term: "",
+      utm_id: ""
+    };
+    Object.keys(utm).forEach(function(k){ if (isUtm(k)) map[k] = utm[k]; });
+    map.source = utm.utm_source || tracking.referral_source || "matchmyagent-site";
+    map.landing_page = tracking.landing_page || "";
+    map.referrer = tracking.referrer || "";
+    Object.keys(map).forEach(function(k){
+      var el = null;
+      Array.prototype.forEach.call(form.elements, function(field){
+        if (field.name === k) el = field;
+      });
+      if (!el) {
+        el = document.createElement("input");
+        el.type = "hidden";
+        el.name = k;
+        form.appendChild(el);
+      }
+      if (el.type === "hidden") el.value = map[k] || "";
+    });
+  }
+
   function readPrefill() {
     var q = {
       area: param("area") || param("council") || "",
@@ -95,19 +227,10 @@
     ensureHidden(form, "referred_by", "MatchMyAgent");
     ensureHidden(form, "_subject", "MatchMyAgent match enquire");
 
-    var map = {
-      utm_source: param("utm_source"),
-      utm_medium: param("utm_medium"),
-      utm_campaign: param("utm_campaign"),
-      utm_content: param("utm_content"),
-      utm_term: param("utm_term"),
-      source: param("utm_source") || "matchmyagent-site",
-      page: window.location.href,
-      user_agent: navigator.userAgent.slice(0, 240),
-    };
-    Object.keys(map).forEach(function (k) {
-      ensureHidden(form, k, map[k] || (k === "source" ? "matchmyagent-site" : ""));
-    });
+    ensureHidden(form, "page", window.location.href);
+    ensureHidden(form, "user_agent", navigator.userAgent.slice(0, 240));
+    attributionFields(form);
+    form.addEventListener("submit", function () { attributionFields(form); }, true);
 
     var pre = readPrefill();
     var council = form.querySelector("#council, [name='council']");
@@ -161,6 +284,18 @@
         localStorage.setItem(key, JSON.stringify(prev.slice(-50)));
       } catch (e) {}
     });
+  });
+
+  decorateAll();
+  ["click", "auxclick", "contextmenu"].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (a) decorateLink(a);
+    });
+  });
+  window.addEventListener("pageshow", function () {
+    decorateAll();
+    document.querySelectorAll("form.lead-form").forEach(attributionFields);
   });
 
   /* Home tap stepper (4 steps; step 3 property optional/skippable) */
